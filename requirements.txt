@@ -1,0 +1,203 @@
+Act as a senior full-stack engineer, system architect, and UI/UX designer. Build a scalable, secure, SaaS-style application with clean architecture and modern UI.
+
+🎯 Objective
+Develop a Job Tracker Management System that allows users to:
+
+Track job applications
+Automatically send job application emails
+Automatically send follow-up emails after 3 days
+Complete onboarding
+Use an Admin Panel to manage users and data 
+
+🧱 Tech Stack
+Backend: Node.js + Express.js
+Database: MongoDB (Mongoose)
+Authentication: JWT
+Email Service: Nodemailer
+Task Scheduler: Node Cron
+Frontend: React (Vite)
+Styling: Tailwind CSS
+
+🔐 Authentication & Authorization
+User Registration / Login
+Password hashing (bcrypt)
+JWT authentication
+Protected routes
+
+🔑 Role-Based Access:
+Roles: user, admin
+Admin-only routes protection
+
+🧭 First-Time Login & Onboarding Flow
+After first login:
+Redirect user to Onboarding Page
+Block dashboard until onboarding is completed
+
+📋 Onboarding Fields:
+Username
+Email
+Resume upload
+Roles (e.g., Frontend, Backend Developer)
+Email templates (job application templates)
+✅ Default Follow-Up Email Template (NEW)
+
+✨ Features:
+Save onboarding data
+Mark onboarding complete
+Allow editing later in User Profile Page
+
+👤 User Profile Management
+Users can update:
+Username
+Email
+Resume
+Roles
+Email templates
+Follow-up email template
+
+💼 Job Application System
+📄 Application Form:
+Company Name
+HR Mobile Number
+HR Email
+Role / Position
+Email Template (dropdown)
+
+⚙️ Automation:
+On job creation:
+Automatically send application email
+Use selected template
+
+Replace dynamic placeholders:
+{{company}}
+{{role}}
+{{username}}
+
+Track:
+Email sent status
+Application status
+Also User can manually update the status
+
+🔁 Automated Follow-Up System (NEW CORE FEATURE)
+📌 Logic:
+When a user applies for a job: 
+Start a 3-day timer
+After 3 days: 
+If application status is still "No Response":
+Automatically send follow-up email
+
+📧 Follow-Up Email:
+Use default follow-up template defined during onboarding
+Inject dynamic values:
+{{company}}
+{{role}}
+{{username}}
+
+⚙️ Implementation:
+Use:
+node-cron (simple scheduler) 
+
+📊 Tracking:
+Store:
+Follow-up sent status
+Timestamp of follow-up
+
+Ensure:
+Only one follow-up email per application
+
+🗂️ Job Management Features
+CRUD operations
+User can update and delete the application
+
+Status tracking:
+Applied
+No Response
+Interview
+Offer
+Rejected
+
+🧾 UI/UX Behavior
+📌 Job Listing:
+Display jobs as modern cards
+Show:
+Company
+Role
+Status
+
+🔍 Job Details: Click → open detailed view
+Show: Full application info
+Contact details
+Email status
+Follow-up status
+
+🛠️ Admin Panel
+🔐 Access:
+Admin role only
+
+👥 User Management:
+View all users
+View user details:
+Profile
+Resume
+Templates
+Applications
+Delete user (with proper handling)
+
+💼 Application Monitoring:
+View Every Users applications
+Inspect details
+
+🎨 UI/UX Design
+Tailwind CSS
+Modern SaaS-style UI
+Responsive design
+
+💡 Components:
+Sidebar (User/Admin)
+Dashboard
+Cards & Tables
+Forms & Modals
+Smooth animations
+
+🧠 Backend Architecture
+Clean modular structure:
+controllers
+models
+routes
+middleware
+services (email + scheduler)
+
+Implement:
+JWT middleware
+Role middleware
+Error handling (try catch)
+Validation
+File upload (Multer)
+Environment variables
+
+📬 Email System
+Use Nodemailer
+Support:
+Multiple templates
+Dynamic placeholders
+Auto-send application emails
+Auto-send follow-ups
+
+🔍 Additional Features
+Search & filtering
+Pagination
+Dashboard stats
+
+📦 Deliverables
+Backend code
+Frontend code
+DB schema
+API documentation
+Setup guide
+Admin panel
+Email + Follow-up system
+
+💡 Bonus 
+Toast notifications
+Dark mode theme switch
+Deployment guide
